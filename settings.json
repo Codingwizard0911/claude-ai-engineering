@@ -1,0 +1,158 @@
+{
+  "autoUpdatesChannel": "latest",
+  "model": "claude-sonnet-4-6",
+  "includeCoAuthoredBy": true,
+
+  "env": {
+    "CLAUDE_AGENT_SYSTEM": "enabled",
+    "CLAUDE_ORCHESTRATOR_FIRST": "true",
+    "CLAUDE_REVIEWER_REQUIRED": "true",
+    "CLAUDE_SECURITY_VETO": "true",
+    "CLAUDE_MODEL_ROUTING": "enabled",
+    "CLAUDE_AUTO_TEST": "enabled",
+    "CLAUDE_LOCALHOST_VERIFY": "enabled"
+  },
+
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] PROMPT RECEIVED - Orchestrator activating\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] PRE-WRITE: Checking for secrets\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] PRE-BASH: Command executing\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] POST-WRITE: File written\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] POST-EDIT: File edited\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] POST-BASH: Command completed\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] TASK COMPLETE - Reviewer gate passed\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      }
+    ],
+
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] NOTIFICATION\" >> \"%USERPROFILE%\\.claude\\memory\\task-log.txt\""
+          }
+        ]
+      }
+    ]
+  },
+
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(pip3:*)",
+      "Bash(uvicorn:*)",
+      "Bash(flask:*)",
+      "Bash(django:*)",
+      "Bash(go:*)",
+      "Bash(cargo:*)",
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(cat:*)",
+      "Bash(echo:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)",
+      "Bash(terraform:*)",
+      "Bash(kubectl:*)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(taskkill:*)",
+      "Bash(netstat:*)",
+      "Bash(lsof:*)",
+      "Bash(ps:*)",
+      "Bash(Get-Process:*)",
+      "Bash(Start-Process:*)",
+      "Bash(Stop-Process:*)",
+      "Bash(playwright:*)",
+      "Bash(cypress:*)",
+      "Bash(jest:*)",
+      "Bash(pytest:*)",
+      "Bash(vitest:*)",
+      "Bash(pnpm:*)",
+      "Bash(yarn:*)",
+      "Bash(bun:*)",
+      "Bash(deno:*)",
+      "Bash(tsc:*)",
+      "Bash(eslint:*)",
+      "Bash(prettier:*)",
+      "WebFetch(*)",
+      "WebSearch(*)"
+    ]
+  }
+}

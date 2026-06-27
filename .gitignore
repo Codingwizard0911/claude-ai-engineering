@@ -1,0 +1,16 @@
+# Sensitive credentials
+.credentials.json
+
+# Runtime/session state (not worth versioning)
+cache/
+sessions/
+session-env/
+shell-snapshots/
+file-history/
+backups/
+downloads/
+ide/
+.last-cleanup
+
+# Local settings override (keep settings.json, not local overrides)
+settings.local.json
